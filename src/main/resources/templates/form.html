@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form User</title>
+</head>
+<body>
+<h1>Add/Upd Users</h1>
+<form th:method="post" th:action="@{/saveUser}" th:object="${user}">
+    <input type="hidden" th:field="*{id}"/>
+
+    <div>
+        <br/>
+        <label for="name">Name: </label>
+        <input type="text" th:field="*{name}" id="name"/>
+        <br/>
+    </div>
+
+    <div>
+        <br/>
+        <label for="surname">Surname: </label>
+        <input type="text" th:field="*{surname}" id="surname"/>
+        <br/>
+    </div>
+
+    <div>
+        <br/>
+        <label for="age">Age: </label>
+        <input type="text" th:field="*{age}" id="age"/>
+        <br/>
+    </div>
+
+    <div>
+        <br/>
+        <label for="email">E-mail: </label>
+        <input type="text" th:field="*{email}" id="email"/>
+        <br/>
+    </div>
+    <br/>
+    <input type="submit" value="OK"/>
+    <a href="/users" style="text-decoration: none;">Cancel</a>
+</form>
+</body>
+</html>
